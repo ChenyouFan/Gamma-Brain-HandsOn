@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamma_brain"
+version = "1.1.0"
+description = "Minimal inference and HandsOn v1.1 evaluation server for Gamma-Brain"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Gamma Robotics & TeleAI"}]
+dependencies = [
+  "torch==2.7.1", "torchvision==0.22.1", "numpy==2.2.6", "scipy==1.15.3",
+  "omegaconf>=2.3", "accelerate>=1.0", "einops>=0.8", "safetensors>=0.5", "Pillow>=10",
+  "triton==3.3.1; sys_platform == 'linux' and platform_machine == 'x86_64'"
+]
+
+[project.optional-dependencies]
+cache = ["transformers==5.17.0", "ftfy", "regex", "sentencepiece"]
+
+[tool.setuptools.packages.find]
+include = ["gamma_brain*"]
+
+[tool.setuptools.package-data]
+"gamma_brain.model.video_backbone.encoder.vjepa21_src" = ["LICENSE"]
+
+[tool.ruff]
+line-length = 108
